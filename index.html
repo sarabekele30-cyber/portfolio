@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Tech & Business Strategy</title>
+    <style>
+        /* Modern CSS Variables for easy color/theme control */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        /* Hero Section */
+        header {
+            margin-bottom: 4rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #f8fafc, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Buttons & CTA */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            background-color: transparent;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-muted);
+        }
+
+        /* Main Section Styling */
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Grid Framework for Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+         .experience-list {
+    margin-top: 10px;
+    padding-left: 20px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.card .badge-container {
+    margin-top: 15px;
+}
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Badges for Skills inside cards */
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        /* Experience Component Text styling */
+        .exp-item {
+            margin-bottom: 2rem;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-role {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .exp-company {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .exp-time {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .exp-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--border);
+        }
+
+        /* Footer styling */
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .inline-link {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .inline-link:hover {
+            text-decoration: underline;
+        }
+        .site-footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    background: #1a1625;
+    margin-top: 50px;
+}
+
+.site-footer .footer-links {
+    margin-top: 10px;
+}
+
+.site-footer .footer-links a {
+    color: #4fa3e3;
+    text-decoration: none;
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <span class="tag">Open for Technical &amp; Operations Roles</span>
+            <h1>Hi, I'm Serkalem Bekele</h1>
+            <p class="lead">
+                A former business owner and manager transition-coding into software engineering. I blend deep background in sales, marketing, and import/export logistics with modern programming skills built through rigorous open-source contribution and Harvard computer science education.
+            </p>
+            <div class="btn-group">
+                <a href="https://github.com/sarabekele30-cyber" target="_blank" rel="noopener" class="btn btn-primary">View My GitHub Code</a>
+                <a href="mailto:sarabekele30@gmail.com" class="btn btn-secondary">Contact Me Directly</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Technical Competencies &amp; Education</h2>
+              <div class="card">
+    <div class="card-title">CS50's Introduction to Programming with Python</div>
+    <div class="card-meta">Harvard University (In Progress — Ending Jan 1, 2027)</div>
+    <p class="card-text">Deep dive into algorithmic thinking and robust software development. Mastering core concepts including data structures, file I/O, regular expressions, object-oriented programming, and writing comprehensive unit tests using pytest.</p>
+    <div class="badge-container">
+        <span class="badge">Python 3</span>
+        <span class="badge">Unit Testing (pytest)</span>
+        <span class="badge">File I/O</span>
+        <span class="badge">Regular Expressions</span>
+    </div>
+</div>
+                </div><!-- WEB & OPEN SOURCE COMPETENCY CARD -->
+        <div class="card">
+            <div class="card-title">Web &amp; Open Source Engineering</div>
+            <div class="card-meta">Practical Technical Applications</div>
+            <p class="card-text">Actively collaborating on open-source repositories via GitHub. Experienced in troubleshooting user interface layouts, fixing rendering bugs, and writing clean, structured HTML and CSS to improve web performance.</p>
+            <div class="badge-container">
+                <span class="badge">HTML5 / CSS3</span>
+                <span class="badge">Git &amp; GitHub</span>
+                <span class="badge">UI/UX Debugging</span>
+                <span class="badge">Open-Source Workflows</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OPEN SOURCE PROJECTS SECTION -->
+<section>
+    <h2>Featured Code &amp; Contributions</h2>
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">Open-Source Layout &amp; Link Bug Fixes</div>
+            <div class="card-meta">scholarslab.github.io &amp; Community Repositories</div>
+            <p class="card-text">Successfully identified, tracked, and resolved an interface bug that was stripping active link styling within repository layout files. Forked, tested, and submitted clean patch code via GitHub pull requests.</p>
+            <a href="https://github.com/scholarslab/scholarslab.github.io/pull/1213" target="_blank" rel="noopener" class="inline-link">Review My GitHub Activity &rarr;</a>
+        </div>
+        <div class="card">
+            <div class="card-title">Callu Landing Page UI Optimization</div>
+            <div class="card-meta">Open-Source Frontend Enhancements</div>
+            <p class="card-text">Collaborated on design and interface logic updates for the Callu web landing page. Successfully executed, tested, and merged a pull request that enhanced responsive styling across device screens.</p>
+            <a href="https://github.com//Sahnik0/callu/pull/34" target="_blank" rel="noopener" class="inline-link">View Merged Pull Request &rarr;</a>
+        </div>
+    </div>
+</section>
+
+       <!-- PROFESSIONAL EXPERIENCE SECTION -->
+<section>
+    <h2>Professional Experience &amp; Leadership</h2>
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">Owner &amp; General Manager</div>
+            <div class="card-meta">Serkalem Bekele Importer | Addis Ababa, Ethiopia</div>
+            <p class="card-text">Founded and operated a registered commercial enterprise specializing in international import/export logistics, wholesale consumer goods distribution, and procurement operations with an established registered capital framework of 280,000 ETB.</p>
+            
+            <ul class="experience-list"> 
+                <li><strong>International Supply Chain &amp; Procurement:</strong> Engineered end-to-end import pipelines from manufacturing hubs in Guangzhou and Yiwu City, China. Executed high-volume commercial purchase orders and handled end-to-end proforma invoicing cycles.</li>
+                <li><strong>Quality Assurance &amp; Regulatory Compliance:</strong> Managed strict cross-border trade compliance workflows, coordinating directly with international inspection bureaus to secure Pre-Shipment Inspection Certificates verifying product standards, container sealing, and bulk freight packaging compliance (managing single shipments exceeding 2,100+ KGS / 65+ wholesale packages).</li>
+                <li><strong>Trade Finance &amp; Logistics:</strong> Directed complex documentation workflows, managing clean Ocean Bills of Loading, Certificates of Origin, packing lists, and structured Cash Against Document (CAD) transaction banking terms via Lion International Bank. Secured streamlined cargo clearance and discharge operations through dry port networks.</li>
+            </ul>
+             <div class="badge-container"> 
+                <span class="badge">Operations Management</span>
+                <span class="badge">International Logistics</span>
+                <span class="badge">Regulatory Compliance</span>
+                <span class="badge">Supply Chain Strategy</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <footer>
+            <p>&copy; 2026 Serkalem Bekele. Hosted on GitHub Pages. Open to remote opportunities and local tech relationships in Nairobi.</p>
+        </footer>
+
+    </div> 
+
+    <!-- CONTACT FOOTER -->
+<footer class="site-footer">
+    <p>Let's connect! Feel free to reach out for collaborations or opportunities.</p>
+    <p class="footer-links">
+        Email: <a href="mailto:sarabekele30@gmail.com">sarabekele30@gmail.com</a> | 
+        LinkedIn: <a href="https://www.linkedin.com/in/serkalem-bekele-13a516407" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </p>
+</footer>
+
+</body>
+</html>
